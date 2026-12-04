@@ -1,3 +1,5 @@
+import { TranslatePipe } from '@ngx-translate/core';
+import { Tx } from '../directives/tx';
 import {
   ApplicationRef,
   Component,
@@ -20,7 +22,6 @@ import {
   KB,
   KB_AR,
 } from '../data/assistant.data';
-import { ArAria, ArText } from '../directives/i18n.directives';
 import { LangService } from '../services/lang.service';
 
 interface Msg {
@@ -31,7 +32,7 @@ interface Msg {
 /** The small question-answering panel. A keyword list, not a language model: no service is called. */
 @Component({
   selector: 'div[app-assistant]',
-  imports: [ArText, ArAria],
+  imports: [Tx, TranslatePipe],
   templateUrl: './assistant.html',
 })
 export class Assistant {

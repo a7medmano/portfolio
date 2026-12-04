@@ -176,16 +176,8 @@ export class ChromeService {
   private fabAndPortrait(): void {
     const fab = $('fabTop');
     if (fab) fab.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-    const pimg = document.querySelector<HTMLElement>('.portrait img');
-    const pf = document.querySelector<HTMLElement>('.portrait');
     const sc = () => {
       if (fab) fab.classList.toggle('show', window.scrollY > 500);
-      if (pimg && pf) {
-        const r = pf.getBoundingClientRect();
-        const vh = window.innerHeight;
-        const p = (r.top + r.height / 2 - vh / 2) / vh;
-        pimg.style.setProperty('--py', -p * 40 - 20 + 'px');
-      }
     };
     let scTk = false;
     window.addEventListener(
@@ -269,59 +261,15 @@ export class ChromeService {
   private introAndMotion(root: HTMLElement): void {
     const fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
     const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
-    const hero = document.querySelector<HTMLElement>('.hero-card');
     requestAnimationFrame(() => root.classList.add('intro'));
-    const aboutEl = document.querySelector<HTMLElement>('.about');
-    const portEl = document.querySelector<HTMLElement>('.portrait');
     const tlEl = document.querySelector<HTMLElement>('.timeline');
-    let mtk = false;
     if (tlEl) {
       const mk = document.createElement('i');
       mk.className = 'tl-marker';
       mk.setAttribute('aria-hidden', 'true');
       tlEl.appendChild(mk);
     }
-    const motion = () => {
-      mtk = false;
-      const vh = innerHeight;
-      if (hero) {
-        const r = hero.getBoundingClientRect();
-        hero.style.setProperty(
-          '--hd',
-          (clamp01(-r.top / r.height) * r.height * 0.25).toFixed(2) + 'px',
-        );
-      }
-      if (aboutEl) {
-        const b = aboutEl.getBoundingClientRect();
-        aboutEl.style.setProperty(
-          '--exit',
-          clamp01((0.58 * vh - b.bottom) / (0.65 * vh)).toFixed(3),
-        );
-      }
-      if (portEl) {
-        const p = portEl.getBoundingClientRect();
-        portEl.style.setProperty(
-          '--pi',
-          ((1 - clamp01((0.9 * vh - p.top) / (0.47 * vh))) * 49).toFixed(2) + '%',
-        );
-      }
-      if (tlEl) {
-        const t = tlEl.getBoundingClientRect();
-        tlEl.style.setProperty(
-          '--line',
-          clamp01((0.72 * vh - t.top) / (t.height + 0.16 * vh)).toFixed(3),
-        );
-      }
-    };
-    const mreq = () => {
-      if (!mtk) {
-        mtk = true;
-        requestAnimationFrame(motion);
-      }
-    };
-    window.addEventListener('scroll', mreq, { passive: true });
-    window.addEventListener('resize', mreq);
-    motion();
+    // hero drift, about fade, portrait reveal and the timeline line are scroll-linked: see GsapService
     if (fine && !reduce) {
       const cur = $('cursor')!;
       let cx = 0;

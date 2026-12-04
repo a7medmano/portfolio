@@ -1,3 +1,3 @@
-<button type="button" class="pd-x" id="pdX" aria-label="Close" data-ar-aria="إغلاق" (click)="dialog.close()">×</button>
+<button type="button" class="pd-x" id="pdX" (click)="dialog.close()" [attr.aria-label]="'project_dialog.close' | translate">×</button>
 <img id="pdImg" [attr.src]="img()" [attr.alt]="title()" width="1280" height="800" />
 <div class="pd-body"><h3 id="pdTitle">{{ title() }}</h3><p id="pdDesc">{{ desc() }}</p><h4 id="pdH1">{{ !title() ? '' : isAr() ? 'التقنيات' : 'Stack' }}</h4><ul class="tags" id="pdStack" role="list">@for (s of stack(); track $index) {<li>{{ s }}</li>}</ul><h4 id="pdH2">{{ !title() ? '' : isAr() ? 'إيه اللي بيعمله' : 'What it does' }}</h4><ul class="pd-list" id="pdDoes" role="list">@for (w of does(); track $index) {<li>{{ w }}</li>}</ul><div class="links" id="pdLinks">@for (l of links(); track l.href) {<a [href]="l.href" target="_blank" rel="noopener">{{ l.label }}</a>}</div></div>

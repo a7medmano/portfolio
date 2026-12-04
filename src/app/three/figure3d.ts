@@ -3,7 +3,7 @@ import type { GLTFLoader as GLTFLoaderT } from 'three/addons/loaders/GLTFLoader.
 
 type Three = typeof ThreeNS;
 type Loader = typeof GLTFLoaderT;
-const w = window as unknown as Record<string, unknown>;
+const w = (typeof window !== 'undefined' ? window : {}) as unknown as Record<string, unknown>;
 
 /**
  * 3D assistant figure. Loads three.js and the scanned model only when the browser is idle, renders the

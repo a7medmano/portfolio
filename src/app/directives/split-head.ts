@@ -1,4 +1,14 @@
-import { Directive, ElementRef, afterNextRender, effect, inject } from '@angular/core';
+import { isPlatformServer } from '@angular/common';
+import {
+  Directive,
+  ElementRef,
+  PLATFORM_ID,
+  afterNextRender,
+  effect,
+  inject,
+  input,
+} from '@angular/core';
+import { TranslateService } from '@ngx-translate/core';
 import { LangService } from '../services/lang.service';
 
 let revealIo: IntersectionObserver | null = null;
@@ -21,30 +31,40 @@ function reveal(): IntersectionObserver {
  */
 @Directive({ selector: 'h2[splitHead]' })
 export class SplitHead {
+  /** ngx-translate key of the heading copy. */
+  readonly splitHead = input.required<string>();
+
   constructor() {
     const h = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
     const lang = inject(LangService);
-    let en: string | null = null;
+    const translate = inject(TranslateService);
+    const server = isPlatformServer(inject(PLATFORM_ID));
+    let ready = false;
     afterNextRender(() => {
-      en = h.innerHTML;
-      this.render(h, lang.lang(), en);
+      ready = true;
+      this.render(h, lang.lang(), translate.instant(this.splitHead()));
     });
     effect(() => {
       const l = lang.lang();
-      if (en === null) return;
-      this.render(h, l, en);
+      const html = translate.instant(this.splitHead());
+      if (!ready) {
+        // Server pass: plain heading text for crawlers. The browser keeps it until the first render.
+        if (server) h.innerHTML = html;
+        return;
+      }
+      this.render(h, l, html);
     });
   }
 
-  private render(h: HTMLElement, l: 'en' | 'ar', en: string): void {
+  private render(h: HTMLElement, l: 'en' | 'ar', html: string): void {
     if (h.querySelector('.ch')) h.classList.remove('split');
     if (l === 'ar') {
-      h.innerHTML = h.getAttribute('data-ar') || en;
+      h.innerHTML = html;
       h.classList.remove('split');
       h.removeAttribute('aria-label');
       return;
     }
-    h.innerHTML = en;
+    h.innerHTML = html;
     const txt = h.innerHTML
       .replace(/<br\s*\/?>/gi, ' ')
       .replace(/<[^>]+>/g, '')

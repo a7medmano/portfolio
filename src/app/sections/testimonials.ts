@@ -1,3 +1,5 @@
+import { TranslatePipe } from '@ngx-translate/core';
+import { Tx } from '../directives/tx';
 import {
   Component,
   ElementRef,
@@ -7,7 +9,6 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { ArAria, ArText } from '../directives/i18n.directives';
 import { SplitHead } from '../directives/split-head';
 import { TESTIMONIALS } from '../data/testimonials.data';
 import { LangService } from '../services/lang.service';
@@ -44,7 +45,7 @@ function toCard(t: (typeof TESTIMONIALS)[number], dup: boolean): Card {
 /** Testimonial slider: auto-scrolls, pauses on hover, drag to scroll, long quotes clamp to "See more". */
 @Component({
   selector: 'section[app-testimonials]',
-  imports: [SplitHead, ArText, ArAria],
+  imports: [SplitHead, Tx, TranslatePipe],
   templateUrl: './testimonials.html',
 })
 export class Testimonials {

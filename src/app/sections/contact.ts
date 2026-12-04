@@ -1,11 +1,11 @@
+import { Tx } from '../directives/tx';
 import { Component, inject } from '@angular/core';
-import { ArText } from '../directives/i18n.directives';
 import { SplitHead } from '../directives/split-head';
 import { LangService } from '../services/lang.service';
 
 @Component({
   selector: 'section[app-contact]',
-  imports: [SplitHead, ArText],
+  imports: [SplitHead, Tx],
   templateUrl: './contact.html',
 })
 export class Contact {

@@ -10,8 +10,6 @@ interface Star {
   c: string;
 }
 
-type SectionEl = HTMLElement & { __sp?: string; __lit?: string };
-
 /** Starfield canvas, per-section light beams and scroll progress, and the sticky project counter. */
 @Injectable({ providedIn: 'root' })
 export class MotionService {
@@ -97,7 +95,7 @@ export class MotionService {
       requestAnimationFrame(draw);
     }
 
-    const secs = Array.from(document.querySelectorAll<SectionEl>('.section'));
+    const secs = Array.from(document.querySelectorAll<HTMLElement>('.section'));
     secs.forEach((sec, i) => {
       const fx = document.createElement('div');
       fx.className = 'fx fx' + (i % 3);
@@ -105,35 +103,7 @@ export class MotionService {
       fx.innerHTML = '<i class="orb o1"></i><i class="orb o2"></i>';
       sec.insertBefore(fx, sec.firstChild);
     });
-    const upd = () => {
-      const vh = innerHeight;
-      secs.forEach((sec) => {
-        const r = sec.getBoundingClientRect();
-        if (r.bottom < -200 || r.top > vh + 200) return;
-        let p = (r.top + r.height / 2 - vh / 2) / (vh / 2 + r.height / 2);
-        p = Math.max(-1, Math.min(1, p));
-        const sp = p.toFixed(2);
-        const lit = (1 - Math.min(1, Math.abs(p))).toFixed(2);
-        if (sec.__sp === sp && sec.__lit === lit) return;
-        sec.__sp = sp;
-        sec.__lit = lit;
-        sec.style.setProperty('--sp', sp);
-        sec.style.setProperty('--lit', lit);
-      });
-    };
-    let tk = false;
-    const rq = () => {
-      if (!tk) {
-        tk = true;
-        requestAnimationFrame(() => {
-          tk = false;
-          upd();
-        });
-      }
-    };
-    addEventListener('scroll', rq, { passive: true });
-    addEventListener('resize', rq);
-    upd();
+    // --sp / --lit for each section are written by GsapService (ScrollTrigger)
   }
 
   /** Big counter beside the project list that follows the card nearest the middle of the viewport. */

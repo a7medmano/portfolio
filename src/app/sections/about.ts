@@ -1,10 +1,11 @@
+import { TranslatePipe } from '@ngx-translate/core';
+import { Tx } from '../directives/tx';
 import { Component } from '@angular/core';
-import { ArText, ArAlt } from '../directives/i18n.directives';
 import { SplitHead } from '../directives/split-head';
 
 @Component({
   selector: 'section[app-about]',
-  imports: [SplitHead, ArText, ArAlt],
+  imports: [SplitHead, Tx, TranslatePipe],
   templateUrl: './about.html',
 })
 export class About {}

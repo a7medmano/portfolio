@@ -3,7 +3,7 @@ import type { GLTFLoader as GLTFLoaderT } from 'three/addons/loaders/GLTFLoader.
 
 type Three = typeof ThreeNS;
 type Loader = typeof GLTFLoaderT;
-const w = window as unknown as Record<string, unknown>;
+const w = (typeof window !== 'undefined' ? window : {}) as unknown as Record<string, unknown>;
 
 /**
  * Live 3D portrait in the About slot. Renders the scanned bust in WebGL in place of the flat photo.

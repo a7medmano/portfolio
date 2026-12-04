@@ -1,0 +1,165 @@
+{
+  "about": {
+    "about": "نبذة",
+    "about_me": "( عني )",
+    "i_m_an_angular": "أنا مطوّر واجهات أمامية Angular في القاهرة، بشتغل بـ Angular و .NET. أبني تطبيقات صفحة واحدة قابلة للتوسّع وعالية الأداء، وأهتم بالتفاصيل اللي بتخلّي الكود سهل الصيانة: حدود واضحة للمكوّنات، وبيانات مكتوبة الأنواع، وعناصر واجهة قابلة لإعادة الاستخدام.",
+    "my_work_follows_solid": "شغلي بيتبع مبادئ SOLID وممارسات UI/UX الحديثة، مع التركيز على التصميم المتجاوب والأداء والكود النظيف. بدرس نظم المعلومات الإدارية وببني مشاريع Angular خاصة بيا عشان أحافظ على مهاراتي حادّة.",
+    "i_am_also_on": "ماشي كمان على مسار .NET: بدرس لغة C# وقواعد البيانات، وبستخدم Entity Framework Core مع SQL Server بأسلوب Code First ومعاه Migrations، و LINQ، في مشاريع كونسول زي نظام طلاب وقاعدة بيانات مبيعات. ASP.NET Core و MVC و Web API لسه في مرحلة التعلّم.",
+    "ahmed_ali": "أحمد علي"
+  },
+  "assistant": {
+    "ahmed_s_site_assistant": "مساعد موقع أحمد",
+    "scripted_assistant_answers_from": "مساعد مبرمج، بيجاوب من الموقع ده بس",
+    "send": "إرسال",
+    "ask_ahmed": "اسأل أحمد",
+    "ai_assistant": "مساعد ذكي",
+    "site_assistant": "مساعد الموقع",
+    "close": "إغلاق",
+    "open_site_assistant": "افتح مساعد الموقع",
+    "scroll_to_top": "الرجوع لأعلى",
+    "message_ahmed_on_whatsapp": "راسل أحمد على واتساب",
+    "your_question": "سؤالك"
+  },
+  "band": {
+    "angular_frontend_developer_angular": "مطوّر واجهات أمامية Angular <i>✦</i> Angular و ⁦.NET⁩ <i>✦</i> "
+  },
+  "contact": {
+    "get_in_touch": "تواصل <span class=\"hl\">معي</span>",
+    "let_s_talk_about": "خلّينا نتكلم<br/><span class=\"hl\">عن فكرتك.</span>",
+    "got_a_project_or": "عندك مشروع، أو بتدوّر على حد تشتغل معاه على المدى الطويل؟ احكيلي بتشتغل على إيه.",
+    "email_me": "راسلني",
+    "whatsapp": "واتساب",
+    "location": "الموقع",
+    "cairo_egypt": "القاهرة، مصر",
+    "send_a_project_inquiry": "ابعت استفسار عن مشروع",
+    "opens_your_mail_app": "بيفتح تطبيق الإيميل عندك.",
+    "email_or_phone_number": "البريد أو رقم الهاتف",
+    "how_can_i_help": "إزاي أقدر أساعدك؟",
+    "send_message": "إرسال الرسالة"
+  },
+  "cta": {
+    "want_similar_results_for": "عايز نتيجة زي دي<br/>لمشروعك؟",
+    "share_your_idea_and": "ابعتلي فكرتك وهرد عليك بخطة واضحة. أسرع طريق هو الإيميل أو واتساب.",
+    "start_your_project": "ابدأ مشروعك",
+    "chat_on_whatsapp": "كلمني على واتساب"
+  },
+  "experience": {
+    "career_education": "المسار <span class=\"hl\">والتعليم</span>",
+    "experience": "( الخبرة )",
+    "2026_now": "2026 – الآن",
+    "c_and_net_path": "مسار C# و .NET، ذاتي",
+    "c_and_object_oriented": "C# والبرمجة الكائنية في مشاريع كونسول",
+    "sql_server_databases_with": "قواعد بيانات SQL Server مع Migrations بـ Entity Framework Core",
+    "linq_queries_and_database": "استعلامات LINQ وتصميم قواعد البيانات بمخططات ERD",
+    "next_step_asp_net": "الخطوة الجاية: ASP.NET Core وMVC وWeb API",
+    "2025_now": "2025 – الآن",
+    "angular_projects_self_driven": "مشاريع Angular ذاتية",
+    "single_page_applications_built": "تطبيقات صفحة واحدة بـ Angular وTypeScript",
+    "components_services_and_routing": "المكوّنات والخدمات والتوجيه",
+    "rxjs_for_state_and": "RxJS لإدارة الحالة وتدفق البيانات",
+    "http_client_integration_with": "التكامل مع REST APIs عبر HTTP client",
+    "2025": "2025",
+    "frontend_angular_development_course": "كورس تطوير الواجهات بـ Angular",
+    "components_services_routing_rxjs": "المكوّنات والخدمات والتوجيه وRxJS وHTTP client",
+    "multiple_spa_projects_built": "عدة تطبيقات SPA وفق أفضل ممارسات Angular",
+    "focus_on_scalable_performance": "تركيز على كود قابل للتوسّع ومحسّن الأداء",
+    "2024_2025": "2024 – 2025",
+    "programming_fundamentals_diploma": "دبلومة أساسيات البرمجة",
+    "c_and_object_oriented_2": "C++ والبرمجة الكائنية",
+    "data_structures_and_algorithms": "هياكل البيانات والخوارزميات",
+    "problem_solving_and_core": "حل المشكلات ومفاهيم البرمجة الأساسية",
+    "2023_2027": "2023 – 2027",
+    "bsc_business_information_systems": "بكالوريوس نظم المعلومات الإدارية",
+    "taiba_higher_institute_cairo": "معهد طيبة العالي، القاهرة",
+    "expected_graduation_2027": "التخرّج المتوقع 2027"
+  },
+  "footer": {
+    "ahmed_ali_ahmed_ali": "أحمد علي · أحمد علي · أحمد علي · أحمد علي · أحمد علي · أحمد علي · ",
+    "let_s_build_together": "خلّينا نبني<br/><span class=\"hl\">مع بعض.</span>",
+    "download_cv": "تحميل السيرة الذاتية",
+    "socials": "حساباتي",
+    "contact": "تواصل",
+    "whatsapp": "واتساب"
+  },
+  "header": {
+    "services": "الخدمات",
+    "experience": "الخبرة",
+    "projects": "المشاريع",
+    "testimonials": "التوصيات",
+    "about": "نبذة",
+    "contact": "تواصل",
+    "ahmed_ali_home": "أحمد علي، الرئيسية",
+    "primary": "القائمة الرئيسية",
+    "open_menu": "فتح القائمة"
+  },
+  "hero": {
+    "ahmed_ali": "<span>أحمد</span><span>علي</span>",
+    "angular_frontend_developer_angular": "مطوّر واجهات أمامية Angular · Angular و <span dir=ltr>.NET</span>",
+    "years_experience": "سنة خبرة",
+    "happy_clients": "عملاء سعداء",
+    "projects": "المشاريع",
+    "start_a_project": "ابدأ مشروعك",
+    "download_cv": "تحميل السيرة الذاتية",
+    "scroll": "<span class=\"scroll-mask\"><svg viewBox=\"0 0 24 24\"><path d=\"M12 5v14M6 13l6 6 6-6\"/></svg></span> انزل",
+    "links": "روابط",
+    "email": "البريد الإلكتروني"
+  },
+  "project_dialog": {
+    "close": "إغلاق"
+  },
+  "projects": {
+    "selected_projects": "مشاريع <span class=\"hl\">مختارة</span> /",
+    "nine_projects_with_live": "تسعة مشاريع بعروض حيّة. كل صورة مأخوذة من الموقع المباشر.",
+    "project_details": "تفاصيل المشروع",
+    "visit_website": "زيارة الموقع",
+    "code": "الكود ↗",
+    "view_all_projects_9": "كل المشاريع (9) <span>↗</span>",
+    "more_exercises_and_course": "مزيد من التمارين وأعمال الكورسات على <a href=\"https://github.com/a7medmano?tab=repositories\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>"
+  },
+  "services": {
+    "what_i_do": "ماذا <span class=\"hl\">أقدّم</span> /",
+    "services": "( الخدمات )",
+    "angular_first_frontend_work": "واجهات أمامية بـ Angular أولًا: كود مكتوب بأنواع واضحة ومنظّم وسهل القراءة، وسريع على أي شاشة.",
+    "angular_applications": "تطبيقات Angular",
+    "single_page_apps_built": "تطبيقات صفحة واحدة بـ Angular وTypeScript، بمكوّنات واضحة وخدمات وتوجيه واستخدام RxJS لإدارة الحالة وتدفق البيانات.",
+    "components_services": "المكوّنات والخدمات",
+    "routing_forms": "التوجيه والنماذج",
+    "rxjs_http_client": "RxJS وHTTP client",
+    "request_this_service": "اطلب الخدمة دي <span>→</span>",
+    "responsive_ui": "واجهات متجاوبة",
+    "interfaces_that_hold_up": "واجهات تعمل من الموبايل لحد الديسكتوب، بـ HTML دلالي وCSS حديث وعناصر قابلة لإعادة الاستخدام.",
+    "mobile_first_layouts": "تصميم يبدأ من الموبايل",
+    "flexbox_grid": "Flexbox وGrid",
+    "bootstrap_tailwind_css": "Bootstrap وTailwind CSS",
+    "api_integration": "ربط الـ API",
+    "connecting_the_interface_to": "ربط الواجهة بـ REST APIs ببيانات مكتوبة الأنواع وحالات تحميل وخطأ واضحة لكل طلب.",
+    "restful_apis": "RESTful APIs",
+    "async_data_handling": "التعامل مع البيانات غير المتزامنة",
+    "error_empty_states": "حالات الخطأ والفراغ"
+  },
+  "stack": {
+    "my_stack": "أدوات<span class=\"hl\">ي</span>",
+    "tech_stack": "( التقنيات )",
+    "frontend_development": "تطوير الواجهات الأمامية",
+    "responsive_design": "تصميم متجاوب",
+    "backend_database": "الخلفية وقواعد البيانات",
+    "asp_net_core_learning": "ASP.NET Core (قيد التعلّم)",
+    "asp_net_mvc_learning": "ASP.NET MVC (قيد التعلّم)",
+    "asp_net_web_api": "ASP.NET Web API (قيد التعلّم)",
+    "api_integrations": "API والتكامل",
+    "http_client_angular": "HTTP client في Angular",
+    "tools_testing": "الأدوات والاختبار",
+    "languages_arabic_native_english": "اللغات: العربية (لغة أم)، الإنجليزية (احترافي)"
+  },
+  "testimonials": {
+    "kind_words": "كلمات طيبة",
+    "testimonials": "( التوصيات )",
+    "previous_testimonials": "التوصيات السابقة",
+    "pause_testimonial_motion": "إيقاف حركة التوصيات",
+    "next_testimonials": "التوصيات التالية",
+    "testimonials_2": "التوصيات"
+  },
+  "meta": {
+    "title": "أحمد علي | مطوّر واجهات أمامية Angular"
+  }
+}

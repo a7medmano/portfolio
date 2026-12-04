@@ -1,9 +1,10 @@
+import { TranslatePipe } from '@ngx-translate/core';
+import { Tx } from '../directives/tx';
 import { Component } from '@angular/core';
-import { ArText, ArAria } from '../directives/i18n.directives';
 
 @Component({
   selector: 'footer[app-footer]',
-  imports: [ArText, ArAria],
+  imports: [Tx, TranslatePipe],
   templateUrl: './footer.html',
 })
 export class Footer {}

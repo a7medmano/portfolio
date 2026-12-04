@@ -1,9 +1,9 @@
+import { Tx } from '../directives/tx';
 import { Component } from '@angular/core';
-import { ArText } from '../directives/i18n.directives';
 
 @Component({
   selector: 'section[app-band]',
-  imports: [ArText],
+  imports: [Tx],
   templateUrl: './band.html',
 })
 export class Band {}

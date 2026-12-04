@@ -1,19 +1,19 @@
     <div class="wrap">
       <header class="section-head reveal"><svg class="flower" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0c1 6 3 9 12 12-9 3-11 6-12 12-1-6-3-9-12-12C9 9 11 6 12 0z"/></svg>
-        <h2 splitHead data-ar="مشاريع <span class=&quot;hl&quot;>مختارة</span> /">Selected <span class="hl">Projects</span> /</h2>
-        <p class="lede" data-ar="تسعة مشاريع بعروض حيّة. كل صورة مأخوذة من الموقع المباشر.">Nine projects with live demos. Each screenshot is taken from the live site.</p>
+        <h2 splitHead="projects.selected_projects"></h2>
+        <p class="lede" tx="projects.nine_projects_with_live"></p>
       </header>
       <div class="works"><div class="works-index" aria-hidden="true"><span class="widx" id="wIdx">01.</span></div><div class="projects">
         @for (p of projects; track p.key; let i = $index) {<article class="project reveal" [attr.data-work-index]="i + 1">
-          <a class="pshot" pshot [href]="p.url" target="_blank" rel="noopener" arAria [attr.aria-label]="p.ariaLabel" [attr.data-ar-aria]="p.ariaLabelAr"><img [attr.src]="p.img" [attr.data-preview]="p.preview" width="1280" height="800" loading="eager" [attr.fetchpriority]="p.priority ? 'high' : null" decoding="async" [attr.alt]="p.alt" arAlt [attr.data-ar-alt]="p.altAr" /></a>
+          <a class="pshot" pshot [href]="p.url" target="_blank" rel="noopener" [attr.aria-label]="lang.isAr() ? p.ariaLabelAr : p.ariaLabel"><img [attr.src]="p.img" [attr.data-preview]="p.preview" width="1280" height="800" loading="eager" [attr.fetchpriority]="p.priority ? 'high' : null" decoding="async" [attr.alt]="lang.isAr() ? p.altAr : p.alt" /></a>
           <div class="pbody">
             <ul class="tags" role="list">@for (t of p.tags; track t) {<li>{{ t }}</li>}</ul>
             <h3>{{ p.title }}</h3>
-            <p arText [attr.data-ar]="p.blurbAr" [textContent]="p.blurb"></p>
-            <div class="links"><button type="button" class="det" [attr.data-project]="p.key" data-ar="تفاصيل المشروع" (click)="details.open(p.key)">Project details</button><a [href]="p.url" target="_blank" rel="noopener" class="visit" data-ar="زيارة الموقع">Visit website <svg class="va" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M4 12 12 4m-6 0h6v6"/></svg></a>@if (p.code) {<a [href]="p.code" target="_blank" rel="noopener" data-ar="الكود ↗">Code ↗</a>}</div>
+            <p [textContent]="lang.isAr() ? p.blurbAr : p.blurb"></p>
+            <div class="links"><button type="button" class="det" [attr.data-project]="p.key" (click)="details.open(p.key)" tx="projects.project_details"></button><a [href]="p.url" target="_blank" rel="noopener" class="visit" tx="projects.visit_website"></a>@if (p.code) {<a [href]="p.code" target="_blank" rel="noopener" tx="projects.code"></a>}</div>
           </div>
         </article>}
       </div></div>
-      <div class="works-more reveal"><a class="btn btn-primary" href="https://github.com/a7medmano?tab=repositories" target="_blank" rel="noopener" data-ar="كل المشاريع (9) <span>↗</span>">View All Projects (9) <span>↗</span></a></div>
-      <p class="more reveal" data-ar='مزيد من التمارين وأعمال الكورسات على <a href="https://github.com/a7medmano?tab=repositories" target="_blank" rel="noopener">GitHub ↗</a>'>More exercises and course work on <a href="https://github.com/a7medmano?tab=repositories" target="_blank" rel="noopener">GitHub ↗</a></p>
+      <div class="works-more reveal"><a class="btn btn-primary" href="https://github.com/a7medmano?tab=repositories" target="_blank" rel="noopener" tx="projects.view_all_projects_9"></a></div>
+      <p class="more reveal" tx="projects.more_exercises_and_course"></p>
     </div>

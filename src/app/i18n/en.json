@@ -1,0 +1,165 @@
+{
+  "about": {
+    "about": "About",
+    "about_me": "( ABOUT ME )",
+    "i_m_an_angular": "I'm an Angular frontend developer based in Cairo, working in Angular and .NET. I build scalable, high-performance single-page applications and care about the details that keep a codebase maintainable: clear component boundaries, typed data and reusable UI pieces.",
+    "my_work_follows_solid": "My work follows SOLID principles and modern UI/UX practice, with a focus on responsive design, performance and clean code. I'm studying Business Information Systems while building Angular projects of my own to keep the skills sharp.",
+    "i_am_also_on": "I am also on the .NET path: I study C# and databases, and I use Entity Framework Core with SQL Server (code-first migrations) and LINQ in console projects such as a student system and a sales database. ASP.NET Core, MVC and Web API are what I am learning now.",
+    "ahmed_ali": "Ahmed Ali"
+  },
+  "assistant": {
+    "ahmed_s_site_assistant": "Ahmed's site assistant",
+    "scripted_assistant_answers_from": "Scripted assistant, answers from this site only",
+    "send": "Send",
+    "ask_ahmed": "Ask Ahmed",
+    "ai_assistant": "AI Assistant",
+    "site_assistant": "Site assistant",
+    "close": "Close",
+    "open_site_assistant": "Open site assistant",
+    "scroll_to_top": "Scroll to top",
+    "message_ahmed_on_whatsapp": "Message Ahmed on WhatsApp",
+    "your_question": "Your question"
+  },
+  "band": {
+    "angular_frontend_developer_angular": "Angular Frontend Developer <i>✦</i> Angular &amp; .NET <i>✦</i> "
+  },
+  "contact": {
+    "get_in_touch": "Get in <span class=\"hl\">Touch</span>",
+    "let_s_talk_about": "Let's talk<br/><span class=\"hl\">about your idea.</span>",
+    "got_a_project_or": "Got a project, or looking for someone to build with long term? Tell me what you're working on.",
+    "email_me": "Email Me",
+    "whatsapp": "WhatsApp",
+    "location": "Location",
+    "cairo_egypt": "Cairo, Egypt",
+    "send_a_project_inquiry": "Send a project inquiry",
+    "opens_your_mail_app": "Opens your mail app.",
+    "email_or_phone_number": "EMAIL OR PHONE NUMBER",
+    "how_can_i_help": "HOW CAN I HELP?",
+    "send_message": "Send Message"
+  },
+  "cta": {
+    "want_similar_results_for": "Want similar results<br/>for your project?",
+    "share_your_idea_and": "Share your idea and I'll reply with a clear plan. The fastest way is email or WhatsApp.",
+    "start_your_project": "Start Your Project",
+    "chat_on_whatsapp": "Chat on WhatsApp"
+  },
+  "experience": {
+    "career_education": "Career &amp; <span class=\"hl\">Education</span>",
+    "experience": "( EXPERIENCE )",
+    "2026_now": "2026 – Now",
+    "c_and_net_path": "C# and .NET path, self-driven",
+    "c_and_object_oriented": "C# and object-oriented programming in console projects",
+    "sql_server_databases_with": "SQL Server databases with Entity Framework Core migrations",
+    "linq_queries_and_database": "LINQ queries and database design with ERD diagrams",
+    "next_step_asp_net": "Next step: ASP.NET Core, MVC and Web API",
+    "2025_now": "2025 – Now",
+    "angular_projects_self_driven": "Angular projects, self-driven",
+    "single_page_applications_built": "Single-page applications built with Angular and TypeScript",
+    "components_services_and_routing": "Components, services and routing",
+    "rxjs_for_state_and": "RxJS for state and data flow",
+    "http_client_integration_with": "HTTP client integration with REST APIs",
+    "2025": "2025",
+    "frontend_angular_development_course": "Frontend Angular Development, course",
+    "components_services_routing_rxjs": "Components, services, routing, RxJS and HTTP client",
+    "multiple_spa_projects_built": "Multiple SPA projects built to Angular best practice",
+    "focus_on_scalable_performance": "Focus on scalable, performance-optimised code",
+    "2024_2025": "2024 – 2025",
+    "programming_fundamentals_diploma": "Programming Fundamentals Diploma",
+    "c_and_object_oriented_2": "C++ and object-oriented programming",
+    "data_structures_and_algorithms": "Data structures and algorithms",
+    "problem_solving_and_core": "Problem solving and core programming concepts",
+    "2023_2027": "2023 – 2027",
+    "bsc_business_information_systems": "BSc Business Information Systems",
+    "taiba_higher_institute_cairo": "Taiba Higher Institute, Cairo",
+    "expected_graduation_2027": "Expected graduation 2027"
+  },
+  "footer": {
+    "ahmed_ali_ahmed_ali": "Ahmed Ali · Ahmed Ali · Ahmed Ali · Ahmed Ali · Ahmed Ali · Ahmed Ali · ",
+    "let_s_build_together": "Let's build<br/><span class=\"hl\">together.</span>",
+    "download_cv": "Download CV<span class=\"sb-stars\" aria-hidden=\"true\"></span><span class=\"sb-glow\" aria-hidden=\"true\"><i></i><i></i></span>",
+    "socials": "Socials",
+    "contact": "Contact",
+    "whatsapp": "WhatsApp"
+  },
+  "header": {
+    "services": "Services",
+    "experience": "Experience",
+    "projects": "Projects",
+    "testimonials": "Testimonials",
+    "about": "About",
+    "contact": "Contact",
+    "ahmed_ali_home": "Ahmed Ali, home",
+    "primary": "Primary",
+    "open_menu": "Open menu"
+  },
+  "hero": {
+    "ahmed_ali": "<span>AHMED</span><span>ALI</span>",
+    "angular_frontend_developer_angular": "Angular Frontend Developer · Angular &amp; .NET",
+    "years_experience": "Years Experience",
+    "happy_clients": "Happy Clients",
+    "projects": "Projects",
+    "start_a_project": "Start a Project",
+    "download_cv": "Download CV<span class=\"sb-stars\" aria-hidden=\"true\"></span><span class=\"sb-glow\" aria-hidden=\"true\"><i></i><i></i></span>",
+    "scroll": "<span class=\"scroll-mask\"><svg viewBox=\"0 0 24 24\"><path d=\"M12 5v14M6 13l6 6 6-6\"/></svg></span> SCROLL",
+    "links": "Links",
+    "email": "Email"
+  },
+  "project_dialog": {
+    "close": "Close"
+  },
+  "projects": {
+    "selected_projects": "Selected <span class=\"hl\">Projects</span> /",
+    "nine_projects_with_live": "Nine projects with live demos. Each screenshot is taken from the live site.",
+    "project_details": "Project details",
+    "visit_website": "Visit website <svg class=\"va\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path pathLength=\"1\" d=\"M4 12 12 4m-6 0h6v6\"/></svg>",
+    "code": "Code ↗",
+    "view_all_projects_9": "View All Projects (9) <span>↗</span>",
+    "more_exercises_and_course": "More exercises and course work on <a href=\"https://github.com/a7medmano?tab=repositories\" target=\"_blank\" rel=\"noopener\">GitHub ↗</a>"
+  },
+  "services": {
+    "what_i_do": "What I <span class=\"hl\">do</span> /",
+    "services": "( SERVICES )",
+    "angular_first_frontend_work": "Angular-first frontend work: typed, structured and readable code that stays fast on any screen.",
+    "angular_applications": "Angular Applications",
+    "single_page_apps_built": "Single-page apps built with Angular and TypeScript, with clear component boundaries, services, routing and RxJS for state and data flow.",
+    "components_services": "Components &amp; services",
+    "routing_forms": "Routing &amp; forms",
+    "rxjs_http_client": "RxJS &amp; HTTP client",
+    "request_this_service": "Request this service <span>→</span>",
+    "responsive_ui": "Responsive UI",
+    "interfaces_that_hold_up": "Interfaces that hold up from phone to desktop, written with semantic HTML, modern CSS and reusable UI pieces.",
+    "mobile_first_layouts": "Mobile-first layouts",
+    "flexbox_grid": "Flexbox &amp; Grid",
+    "bootstrap_tailwind_css": "Bootstrap &amp; Tailwind CSS",
+    "api_integration": "API Integration",
+    "connecting_the_interface_to": "Connecting the interface to REST APIs with typed data and explicit loading and error states for every request.",
+    "restful_apis": "RESTful APIs",
+    "async_data_handling": "Async data handling",
+    "error_empty_states": "Error &amp; empty states"
+  },
+  "stack": {
+    "my_stack": "My <span class=\"hl\">Stack</span>",
+    "tech_stack": "( TECH STACK )",
+    "frontend_development": "Frontend Development",
+    "responsive_design": "Responsive design",
+    "backend_database": "Backend &amp; Database",
+    "asp_net_core_learning": "ASP.NET Core (Learning)",
+    "asp_net_mvc_learning": "ASP.NET MVC (Learning)",
+    "asp_net_web_api": "ASP.NET Web API (Learning)",
+    "api_integrations": "API &amp; Integrations",
+    "http_client_angular": "HTTP client (Angular)",
+    "tools_testing": "Tools &amp; Testing",
+    "languages_arabic_native_english": "Languages: Arabic (native), English (professional)"
+  },
+  "testimonials": {
+    "kind_words": "Kind words",
+    "testimonials": "( TESTIMONIALS )",
+    "previous_testimonials": "Previous testimonials",
+    "pause_testimonial_motion": "Pause testimonial motion",
+    "next_testimonials": "Next testimonials",
+    "testimonials_2": "Testimonials"
+  },
+  "meta": {
+    "title": "Ahmed Ali | Angular Frontend Developer"
+  }
+}

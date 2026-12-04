@@ -1,12 +1,12 @@
+import { TranslatePipe } from '@ngx-translate/core';
 import { Component, ElementRef, computed, inject } from '@angular/core';
-import { ArAria } from '../directives/i18n.directives';
 import { LangService } from '../services/lang.service';
 import { ProjectDialogService } from '../services/project-dialog.service';
 
 /** Project details modal (native <dialog>). Clicking the backdrop closes it. */
 @Component({
   selector: 'dialog[app-project-dialog]',
-  imports: [ArAria],
+  imports: [TranslatePipe],
   templateUrl: './project-dialog.html',
   host: { '(click)': 'onBackdrop($event)' },
 })

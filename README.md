@@ -7,13 +7,18 @@ and .NET. One page, two languages (English and Arabic). This is the same site as
 HTML/CSS/JS version, rebuilt as an Angular app with a real build. The design, copy, motion and
 behaviour are unchanged.
 
+Live: https://ahmed-ali-delta.vercel.app/
+
 ## Stack
 
 | Part | What it is |
 | --- | --- |
 | Framework | Angular 22, standalone components, no NgModules, zoneless |
-| Routing | One route, hash location strategy (`/#/`), so any static host works with no rewrites |
-| Language | TypeScript (strict), signals for state |
+| Rendering | Prerendered at build time with `@angular/ssr` (static output, no server at request time), then hydrated in the browser |
+| Routing | One route, hash location strategy (`/#/`) in the browser, so any static host works with no rewrites |
+| Language | TypeScript (strict), signals for state (`signal`, `computed`, `effect`, `input`) |
+| i18n | `@ngx-translate/core`. English and Arabic live in `src/app/i18n/en.json` and `ar.json`, bundled and loaded synchronously |
+| Motion | GSAP ScrollTrigger for the scroll-linked effects (hero drift, about fade, portrait reveal, timeline line, section light beams), loaded as its own chunk. Reveal and letter animations stay in CSS |
 | Styles | One global stylesheet, `src/styles.css`, unchanged from the original (custom properties, RTL rules, breakpoints) |
 | 3D | three.js 0.169 as a normal npm dependency, loaded lazily (see "Switched-off parts") |
 | Fonts | Bricolage Grotesque, Archivo, Almarai, Mrs Saint Delafield, from Google Fonts at runtime |
@@ -26,6 +31,7 @@ Needs Node 22.22+ (or 24.15+) and npm.
 ```bash
 npm install
 npm start          # dev server on http://localhost:4200
+npm test           # unit tests (Vitest)
 ```
 
 ## Build
@@ -34,7 +40,7 @@ npm start          # dev server on http://localhost:4200
 npm run build      # output: dist/ahmed-portfolio/browser
 ```
 
-The build output is plain static files. `baseHref` is `./`, so it also works from a sub-folder.
+The build output is plain static files, with the page already rendered into `index.html` (headings, copy, meta tags and JSON-LD are in the HTML before any script runs). `baseHref` is `./`, so it also works from a sub-folder.
 
 ## Deploy
 
@@ -61,25 +67,29 @@ src/
       header, hero, services, band, experience, projects, testimonials,
       cta, about, stack, contact, footer, project-dialog, assistant
     directives/
-      i18n.directives.ts   data-ar / data-ar-aria / data-ar-alt: English/Arabic swap
+      tx.ts                [tx="key"]: fills an element from the translation files
       split-head.ts        letter-by-letter headings (English only)
       pshot.ts             project cover hover scroll preview
     services/
-      lang.service.ts      language signal, <html lang/dir>, document title
+      lang.service.ts      language signal, <html lang/dir>, document title (via ngx-translate)
       project-dialog.service.ts
     fx/
       chrome.service.ts    header, menu, reveal on scroll, nav highlight, cursor, dock, hero video
-      motion.service.ts    starfield, section light beams, sticky project counter
+      motion.service.ts    starfield canvas, sticky project counter
+      gsap.service.ts      GSAP ScrollTrigger: scroll-linked CSS variables
     three/
       figure3d.ts          3D slot in the assistant launcher
       about3d.ts           3D slot in the About portrait
+    i18n/
+      en.json, ar.json     page copy, one object per section
+      loader.ts            bundled translate loader
     data/
       projects.data.ts     the nine project cards and their detail dialogs (en + ar)
       testimonials.data.ts real quotes, verbatim
       assistant.data.ts    answers for the keyword assistant
 public/
   assets/                  img, video, models, CV pdf, site.webmanifest (served as /assets/...)
-  robots.txt
+  robots.txt, sitemap.xml
   _source/                 originals behind the favicons and the share image
 ```
 
@@ -87,7 +97,7 @@ public/
 
 Everything is static and hand-written. Nothing is fetched at runtime apart from Google Fonts.
 
-- Page copy: `src/app/sections/*.html`. English is the markup, Arabic is in `data-ar` attributes beside it.
+- Page copy: `src/app/i18n/en.json` and `ar.json`. The section templates hold only keys (`tx="hero.download_cv"`). Add a key to both files; a unit test fails if they drift apart.
 - Projects and their detail text: `src/app/data/projects.data.ts`.
 - Testimonials: `src/app/data/testimonials.data.ts`.
 - Assistant answers: `src/app/data/assistant.data.ts`.
@@ -117,3 +127,16 @@ Nothing visible. These are the technical differences:
 - CSS is minified by the build.
 - The `muted` hero video needs `video.muted = true` set in code under Angular, which is done.
 - Some elements carry extra Angular marker attributes (for example `splithead`); they have no effect.
+
+## SEO
+
+`index.html` carries the title, description, canonical, Open Graph and Twitter tags, and a JSON-LD
+`Person` + `WebSite` block (name, job title, city, GitHub and LinkedIn links, skills). Nothing in it is
+invented: every value is on the page. `public/sitemap.xml` and `robots.txt` (which points to it) sit in
+the site root. Change the host in `index.html`, `sitemap.xml` and `robots.txt` together when the
+domain changes.
+
+## Tests
+
+`npm test` runs Vitest through `ng test`: translation files have identical keys, no stale role wording,
+the language service switches `lang`/`dir`/title, and the `tx` directive follows the language.
