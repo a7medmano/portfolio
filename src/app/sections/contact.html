@@ -1,0 +1,26 @@
+    <div class="wrap">
+      <div class="contact reveal">
+        <header class="section-head"><svg class="flower" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0c1 6 3 9 12 12-9 3-11 6-12 12-1-6-3-9-12-12C9 9 11 6 12 0z"/></svg><h2 splitHead data-ar="تواصل <span class=&quot;hl&quot;>معي</span>">Get in <span class="hl">Touch</span></h2>
+        </header>
+        <div class="contact-grid"><div class="c-left">
+        <p class="sub" data-ar="خلّينا نتكلم<br/><span class=&quot;hl&quot;>عن فكرتك.</span>">Let's talk<br/><span class="hl">about your idea.</span></p>
+          <p class="lede" data-ar="عندك مشروع، أو بتدوّر على حد تشتغل معاه على المدى الطويل؟ احكيلي بتشتغل على إيه.">Got a project, or looking for someone to build with long term? Tell me what you're working on.</p>
+          <ul class="clist" role="list">
+            <li><span class="cico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m3.6 7.2 7.3 5.3a2 2 0 0 0 2.2 0l7.3-5.3"/></svg></span><span class="lbl" data-ar="راسلني">Email Me</span><a class="ltr" dir="ltr" href="mailto:ahmedmanomano134@gmail.com">ahmedmanomano134&#64;gmail.com</a></li>
+            <li><span class="cico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.6a8.5 8.5 0 0 1-12.6 7.5L3.5 20.5l1.4-4.3A8.5 8.5 0 1 1 20.5 11.6Z"/><path d="M8.9 8.6c.3-.1.6 0 .8.3l.7 1.2c.1.2.1.5-.1.7l-.4.5c.5 1 1.3 1.8 2.3 2.3l.5-.4c.2-.2.5-.2.7-.1l1.2.7c.3.2.4.5.3.8l-.3.9c-.1.4-.5.7-.9.7-2.9-.2-5.2-2.5-5.4-5.4 0-.4.3-.8.6-.9Z"/></svg></span><span class="lbl" data-ar="واتساب">WhatsApp</span><a class="ltr" dir="ltr" href="https://wa.me/201113098718" target="_blank" rel="noopener">+20 111 309 8718</a></li>
+            <li><span class="cico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s6.5-5.7 6.5-10.5a6.5 6.5 0 1 0-13 0C5.5 15.3 12 21 12 21Z"/><circle cx="12" cy="10.3" r="2.4"/></svg></span><span class="lbl" data-ar="الموقع">Location</span><span class="val" data-ar="القاهرة، مصر">Cairo, Egypt</span></li>
+          </ul>
+        </div>
+          <form class="inquiry" id="inquiry" autocomplete="off" (submit)="submit($event, inqFrom.value, inqMsg.value)">
+            <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp" />
+            <h3 data-ar="ابعت استفسار عن مشروع">Send a project inquiry</h3>
+            <p class="hint" data-ar="بيفتح تطبيق الإيميل عندك.">Opens your mail app.</p>
+            <label class="flbl" for="inqFrom" data-ar="البريد أو رقم الهاتف">EMAIL OR PHONE NUMBER</label>
+            <input id="inqFrom" #inqFrom type="text" [placeholder]="fromPh()" [attr.aria-label]="lang.touched() ? fromPh() : 'Email or phone number'" required />
+            <label class="flbl" for="inqMsg" data-ar="إزاي أقدر أساعدك؟">HOW CAN I HELP?</label>
+            <textarea id="inqMsg" #inqMsg rows="4" [placeholder]="msgPh()" [attr.aria-label]="lang.touched() ? msgPh() : 'How can I help?'" required></textarea>
+            <button class="btn btn-primary" type="submit" data-ar="إرسال الرسالة">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </div>

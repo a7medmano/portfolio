@@ -1,0 +1,17 @@
+  <div class="header-inner">
+    <a class="logo magnet" href="#top" aria-label="Ahmed Ali, home" data-ar-aria="أحمد علي، الرئيسية"><span>&lt;</span> AHMED <span>/&gt;</span></a>
+    <nav class="nav" id="primaryNav" aria-label="Primary" data-ar-aria="القائمة الرئيسية">
+      <a href="#services"><span class="roll"><span class="r1" data-ar="الخدمات">Services</span><span class="r2" aria-hidden="true" data-ar="الخدمات">Services</span></span></a>
+      <a href="#experience"><span class="roll"><span class="r1" data-ar="الخبرة">Experience</span><span class="r2" aria-hidden="true" data-ar="الخبرة">Experience</span></span></a>
+      <a href="#projects"><span class="roll"><span class="r1" data-ar="المشاريع">Projects</span><span class="r2" aria-hidden="true" data-ar="المشاريع">Projects</span></span></a>
+      <a href="#testimonials" id="navTesti"><span class="roll"><span class="r1" data-ar="التوصيات">Testimonials</span><span class="r2" aria-hidden="true" data-ar="التوصيات">Testimonials</span></span></a>
+      <a href="#about"><span class="roll"><span class="r1" data-ar="نبذة">About</span><span class="r2" aria-hidden="true" data-ar="نبذة">About</span></span></a>
+      <a href="#contact"><span class="roll"><span class="r1" data-ar="تواصل">Contact</span><span class="r2" aria-hidden="true" data-ar="تواصل">Contact</span></span></a>
+    </nav>
+    <button class="lang-btn" id="langBtn" type="button" [attr.aria-label]="isAr() ? 'اللغة: العربية. التبديل إلى الإنجليزية' : 'Language: English. Switch to Arabic'" [attr.aria-pressed]="isAr() ? 'true' : 'false'" (click)="lang.toggle()">
+      <span class="lb" [class.on]="isAr()" data-l="ar" lang="ar">العربية</span><span class="lb" [class.on]="!isAr()" data-l="en">English</span>
+    </button>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" data-ar-aria="فتح القائمة" aria-expanded="false" aria-controls="primaryNav">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="i1" d="M5 12h14"/><path class="i2" d="M5 12h14"/></svg>
+    </button>
+  </div>
