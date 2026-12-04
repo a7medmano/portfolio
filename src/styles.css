@@ -1495,19 +1495,6 @@ h2.about-statement .sp{width:0}
 h2.about-statement .w{margin-right:.28em}
 [dir=rtl] h2.about-statement .w{margin-right:0}
 
-/* 3D avatar: soft fade over the top of the bust, so the hairline cutout and forehead patch never show */
-.av3d .fig-gl{-webkit-mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.55) 9%,#000 20%);mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.55) 9%,#000 20%)}
-/* glow goes on the wrapper so the top fade of the canvas does not clip it into a box */
-.avatar-btn.fig3d .av3d .fig-gl{filter:none}
-.avatar-btn.fig3d .av3d{filter:drop-shadow(0 8px 14px rgba(0,0,0,.7)) drop-shadow(0 0 16px rgba(139,92,246,.28))}
-
-/* phones: smaller assistant bust tucked to the edge so it stays clear of the hero stat labels */
-@media (max-width:767px){
-  .avatar-btn{right:4px}
-  [dir=rtl] .avatar-btn{right:4px;left:auto}
-  .avatar-btn .av3d,.avatar-btn .fig-gl,.avatar-btn svg.fig-svg{width:36px!important;height:52px!important}
-}
-
 /* ---- landing motion: stat counters, scroll progress, hover micro-interactions ---- */
 .stats strong{font-variant-numeric:tabular-nums}
 .btn svg{transition:transform .3s cubic-bezier(.22,1,.36,1)}
