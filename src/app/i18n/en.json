@@ -21,7 +21,7 @@
     "your_question": "Your question"
   },
   "band": {
-    "angular_frontend_developer_angular": "Angular Frontend Developer <i>✦</i> Angular &amp; .NET <i>✦</i> "
+    "marquee": "Angular Frontend Developer <i>✦</i> "
   },
   "contact": {
     "get_in_touch": "Get in <span class=\"hl\">Touch</span>",
@@ -94,7 +94,6 @@
   },
   "hero": {
     "ahmed_ali": "<span>AHMED</span><span>ALI</span>",
-    "angular_frontend_developer_angular": "Angular Frontend Developer · Angular &amp; .NET",
     "years_experience": "Years Experience",
     "happy_clients": "Happy Clients",
     "projects": "Projects",
@@ -102,7 +101,8 @@
     "download_cv": "Download CV<span class=\"sb-stars\" aria-hidden=\"true\"></span><span class=\"sb-glow\" aria-hidden=\"true\"><i></i><i></i></span>",
     "scroll": "<span class=\"scroll-mask\"><svg viewBox=\"0 0 24 24\"><path d=\"M12 5v14M6 13l6 6 6-6\"/></svg></span> SCROLL",
     "links": "Links",
-    "email": "Email"
+    "email": "Email",
+    "role": "Angular Frontend Developer"
   },
   "project_dialog": {
     "close": "Close"

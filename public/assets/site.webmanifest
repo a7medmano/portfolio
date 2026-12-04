@@ -1,7 +1,7 @@
 {
   "name": "Ahmed Ali | Angular Frontend Developer",
   "short_name": "Ahmed Ali",
-  "description": "Portfolio of Ahmed Ali, Angular frontend developer in Cairo working in Angular, TypeScript, RxJS, .NET and REST APIs.",
+  "description": "Portfolio of Ahmed Ali, Angular frontend developer in Cairo working in Angular, TypeScript, RxJS and REST APIs.",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#000000",

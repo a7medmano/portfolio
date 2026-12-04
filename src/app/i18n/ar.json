@@ -21,7 +21,7 @@
     "your_question": "سؤالك"
   },
   "band": {
-    "angular_frontend_developer_angular": "مطوّر واجهات أمامية Angular <i>✦</i> Angular و ⁦.NET⁩ <i>✦</i> "
+    "marquee": "مطوّر واجهات أمامية Angular <i>✦</i> "
   },
   "contact": {
     "get_in_touch": "تواصل <span class=\"hl\">معي</span>",
@@ -94,7 +94,6 @@
   },
   "hero": {
     "ahmed_ali": "<span>أحمد</span><span>علي</span>",
-    "angular_frontend_developer_angular": "مطوّر واجهات أمامية Angular · Angular و <span dir=ltr>.NET</span>",
     "years_experience": "سنة خبرة",
     "happy_clients": "عملاء سعداء",
     "projects": "المشاريع",
@@ -102,7 +101,8 @@
     "download_cv": "تحميل السيرة الذاتية",
     "scroll": "<span class=\"scroll-mask\"><svg viewBox=\"0 0 24 24\"><path d=\"M12 5v14M6 13l6 6 6-6\"/></svg></span> انزل",
     "links": "روابط",
-    "email": "البريد الإلكتروني"
+    "email": "البريد الإلكتروني",
+    "role": "مطوّر واجهات أمامية Angular"
   },
   "project_dialog": {
     "close": "إغلاق"

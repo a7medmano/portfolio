@@ -2,8 +2,8 @@ Built: 2026
 
 # Ahmed Ali, portfolio (Angular)
 
-The personal portfolio of Ahmed Ali, an Angular frontend developer in Cairo working in Angular, TypeScript
-and .NET. One page, two languages (English and Arabic). This is the same site as the plain
+The personal portfolio of Ahmed Ali, an Angular frontend developer in Cairo working in Angular and
+TypeScript. One page, two languages (English and Arabic). This is the same site as the plain
 HTML/CSS/JS version, rebuilt as an Angular app with a real build. The design, copy, motion and
 behaviour are unchanged.
 
