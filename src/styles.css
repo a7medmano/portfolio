@@ -1507,3 +1507,22 @@ h2.about-statement .w{margin-right:.28em}
   [dir=rtl] .avatar-btn{right:4px;left:auto}
   .avatar-btn .av3d,.avatar-btn .fig-gl,.avatar-btn svg.fig-svg{width:36px!important;height:52px!important}
 }
+
+/* ---- landing motion: stat counters, scroll progress, hover micro-interactions ---- */
+.stats strong{font-variant-numeric:tabular-nums}
+.btn svg{transition:transform .3s cubic-bezier(.22,1,.36,1)}
+.btn:hover svg{transform:translateX(4px)}
+[dir=rtl] .btn:hover svg{transform:translateX(-4px)}
+.stats li strong{transition:color .3s,transform .3s cubic-bezier(.22,1,.36,1)}
+@media (hover:hover){
+  .stats li:hover strong{color:var(--acc2);transform:translateY(-2px)}
+  .social a{transition:background .25s,transform .3s cubic-bezier(.22,1,.36,1),box-shadow .3s}
+  .social a:hover{box-shadow:0 6px 18px rgba(139,92,246,.45)}
+}
+.scroll-progress{display:none}
+@supports (animation-timeline:scroll()){
+  .scroll-progress{display:block;position:fixed;top:0;left:0;right:0;height:3px;z-index:60;pointer-events:none;background:linear-gradient(90deg,#854ce6,#c4b5fd);transform-origin:0 50%;transform:scaleX(0);animation:spProg linear both;animation-timeline:scroll(root block)}
+  [dir=rtl] .scroll-progress{transform-origin:100% 50%}
+  @keyframes spProg{to{transform:scaleX(1)}}
+}
+@media (prefers-reduced-motion:reduce){.scroll-progress{display:none!important}.btn:hover svg,[dir=rtl] .btn:hover svg,.stats li:hover strong{transform:none}}

@@ -34,6 +34,29 @@ export class ChromeService {
     this.introAndMotion(root);
     this.loopsAndPortraitSwap();
     this.heroVideo();
+    this.statCounters();
+  }
+
+  /** Hero stats count up once the entrance has settled. The markup keeps the real numbers, so no-JS, reduced motion and crawlers all see them. */
+  private statCounters(): void {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const els = all('.hero .stats strong');
+    const items = els
+      .map((el) => ({ el, to: parseInt(el.textContent ?? '', 10) }))
+      .filter((x) => Number.isFinite(x.to) && x.to > 0 && x.to < 1000);
+    if (!items.length) return;
+    items.forEach((x) => (x.el.textContent = '0'));
+    const start = performance.now() + 750;
+    const dur = 1100;
+    const tick = (now: number): void => {
+      const k = clamp01((now - start) / dur);
+      const e = 1 - Math.pow(1 - k, 3);
+      for (const x of items) x.el.textContent = String(Math.round(x.to * e));
+      if (k < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+    // never leave a wrong number behind if the tab was hidden mid-count
+    setTimeout(() => items.forEach((x) => (x.el.textContent = String(x.to))), 750 + dur + 400);
   }
 
   /**
