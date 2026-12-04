@@ -9,6 +9,15 @@ behaviour are unchanged.
 
 Live: https://ahmed-ali-delta.vercel.app/
 
+## Screenshots
+
+Live demo: https://ahmed-ali-delta.vercel.app/
+
+<p>
+  <img src="docs/screenshots/desktop.webp" alt="portfolio on desktop" width="68%" />
+  <img src="docs/screenshots/mobile.webp" alt="portfolio on a phone" width="22%" />
+</p>
+
 ## Stack
 
 | Part | What it is |
