@@ -1,4 +1,4 @@
-Built: Nov 2026
+Built: 2026
 
 # Ahmed Ali, portfolio (Angular)
 
