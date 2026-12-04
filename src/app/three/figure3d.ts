@@ -18,7 +18,7 @@ export function initFigure3d(): void {
   const small = window.innerWidth <= 767;
   const W = small ? 44 : 58;
   const H = small ? 64 : 84; // css px, same footprint as the drawn figure
-  const MAX_YAW = 0.3; // 17 degrees: the photo texture holds up to about 25
+  const MAX_YAW = 0.26; // 15 degrees: the photo texture holds up to about 25
   const MAX_PITCH = 0.12;
 
   const btn = document.getElementById('assistBtn');
