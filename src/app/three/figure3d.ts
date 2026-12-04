@@ -12,11 +12,14 @@ const w = (typeof window !== 'undefined' ? window : {}) as unknown as Record<str
  * To go back to the drawn figure: set FIG3D_ENABLED to false.
  */
 export function initFigure3d(): void {
-  const FIG3D_ENABLED = false; // grey untextured bust over the footer; drawn figure until a textured GLB lands
-  const MIN_WIDTH = 641; // small screens keep the drawn figure
+  const FIG3D_ENABLED = true; // photo-textured bust (assets/models/ahmed_photo.glb); drawn figure stays as the fallback
+  const MIN_WIDTH = 0; // phones get the 3D figure too, at a smaller size
   const FPS_CAP = 30;
-  const W = 58;
-  const H = 84; // css px, same footprint as the drawn figure
+  const small = window.innerWidth <= 767;
+  const W = small ? 44 : 58;
+  const H = small ? 64 : 84; // css px, same footprint as the drawn figure
+  const MAX_YAW = 0.3; // 17 degrees: the photo texture holds up to about 25
+  const MAX_PITCH = 0.12;
 
   const btn = document.getElementById('assistBtn');
   const host = btn && btn.querySelector('.av3d');
@@ -37,8 +40,8 @@ export function initFigure3d(): void {
   const allowed = (): boolean =>
     FIG3D_ENABLED &&
     window.innerWidth >= MIN_WIDTH &&
-    !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) &&
     webglOK();
+  const reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   if (!allowed()) return;
 
   let started = false;
@@ -89,38 +92,35 @@ export function initFigure3d(): void {
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(W, H, false);
     renderer.setClearAlpha(0);
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.15;
+    renderer.toneMapping = THREE.NoToneMapping; // the photo texture already has its light baked in
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(32, W / H, 0.05, 30);
     const pivot = new THREE.Group();
     scene.add(pivot);
 
-    scene.add(new THREE.HemisphereLight(0xaab2dd, 0x140b22, 1.4));
-    const key = new THREE.DirectionalLight(0xe8ecff, 2.4);
-    key.position.set(0.9, 1.3, 2.6);
-    scene.add(key);
-    const rim = new THREE.DirectionalLight(0x8b5cf6, 4.0);
-    rim.position.set(-1.5, 1.1, -1.8);
-    scene.add(rim);
-    const fill = new THREE.DirectionalLight(0x7b86c8, 1.0);
-    fill.position.set(-1.3, -0.9, 1.9);
-    const rimR = new THREE.DirectionalLight(0x7c3aed, 2.4);
-    rimR.position.set(1.2, 0.3, -1.7);
-    scene.add(rimR);
-    scene.add(fill);
-
-    const mat = new THREE.MeshStandardMaterial({
-      color: 0x3a3a46,
-      roughness: 0.86,
-      metalness: 0.04,
-      flatShading: false,
-    });
+    // Unlit material plus a faint purple rim, so the baked photo light is not lit twice.
+    const mat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+    mat.onBeforeCompile = (sh) => {
+      sh.uniforms['rimColor'] = { value: new THREE.Color(0x8b5cf6) };
+      sh.vertexShader = sh.vertexShader
+        .replace('#include <common>', '#include <common>\nvarying vec3 vRimN;\nvarying vec3 vRimV;')
+        .replace(
+          '#include <begin_vertex>',
+          '#include <begin_vertex>\nvRimN = normalize(normalMatrix * normal);\nvRimV = -(modelViewMatrix * vec4(position, 1.0)).xyz;',
+        );
+      sh.fragmentShader = sh.fragmentShader
+        .replace('#include <common>', '#include <common>\nuniform vec3 rimColor;\nvarying vec3 vRimN;\nvarying vec3 vRimV;')
+        .replace(
+          '#include <opaque_fragment>',
+          'float rimF = pow(1.0 - clamp(dot(normalize(vRimN), normalize(vRimV)), 0.0, 1.0), 3.0);\n outgoingLight += rimColor * rimF * 0.35;\n#include <opaque_fragment>',
+        );
+    };
 
     const loader = new GLTFLoader();
     loader.load(
-      'assets/models/ahmed.glb',
+      'assets/models/ahmed_photo.glb',
       (gltf) => {
         const root = gltf.scene || gltf.scenes[0];
         if (!root) return fail();
@@ -129,6 +129,12 @@ export function initFigure3d(): void {
           if (m.isMesh) {
             // the scan ships positions only: without normals the surface renders black
             if (m.geometry && !m.geometry.attributes['normal']) m.geometry.computeVertexNormals();
+            const src = m.material as ThreeNS.MeshStandardMaterial;
+            if (src && src.map) {
+              src.map.colorSpace = THREE.SRGBColorSpace;
+              src.map.anisotropy = 4;
+              mat.map = src.map;
+            }
             m.material = mat;
             m.frustumCulled = false;
           }
@@ -140,7 +146,7 @@ export function initFigure3d(): void {
         pivot.add(root);
 
         const vFov = (camera.fov * Math.PI) / 180;
-        let dist = (size.y / 2 / Math.tan(vFov / 2)) * 1.04;
+        let dist = (size.y / 2 / Math.tan(vFov / 2)) * 1.0;
         const hFov = 2 * Math.atan(Math.tan(vFov / 2) * (W / H));
         const distW = (Math.max(size.x, size.z) / 2 / Math.tan(hFov / 2)) * 1.12;
         dist = Math.max(dist, distW);
@@ -151,6 +157,21 @@ export function initFigure3d(): void {
           dist: +dist.toFixed(2),
         };
 
+        // mouse follow: the bust turns towards the pointer, never past MAX_YAW
+        let px = 0;
+        let py = 0;
+        window.addEventListener(
+          'pointermove',
+          (e) => {
+            if (e.pointerType === 'touch') return;
+            const r = canvas!.getBoundingClientRect();
+            const cx = r.left + r.width / 2;
+            const cy = r.top + r.height / 3;
+            px = Math.max(-1, Math.min(1, (e.clientX - cx) / (window.innerWidth * 0.5)));
+            py = Math.max(-1, Math.min(1, (e.clientY - cy) / (window.innerHeight * 0.5)));
+          },
+          { passive: true },
+        );
         const t0 = performance.now();
         let frames = 0;
         let msTotal = 0;
@@ -195,8 +216,12 @@ export function initFigure3d(): void {
           last = now;
           if (paused()) return;
           const t = (now - t0) / 1000;
-          pivot.rotation.y = 0.3 + Math.sin(t * 0.55) * 0.14;
-          pivot.position.y = Math.sin(t * 1.05) * 0.012;
+          const sway = reduced ? 0 : Math.sin(t * 0.55) * 0.09;
+          const ty = Math.max(-MAX_YAW, Math.min(MAX_YAW, px * MAX_YAW + sway));
+          const tp = Math.max(-MAX_PITCH, Math.min(MAX_PITCH, py * MAX_PITCH));
+          pivot.rotation.y += (ty - pivot.rotation.y) * 0.12;
+          pivot.rotation.x += (tp - pivot.rotation.x) * 0.12;
+          pivot.position.y = reduced ? 0 : Math.sin(t * 1.05) * 0.01;
           const s = performance.now();
           renderer.render(scene, camera);
           msTotal += performance.now() - s;
