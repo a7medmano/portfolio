@@ -1500,3 +1500,10 @@ h2.about-statement .w{margin-right:.28em}
 /* glow goes on the wrapper so the top fade of the canvas does not clip it into a box */
 .avatar-btn.fig3d .av3d .fig-gl{filter:none}
 .avatar-btn.fig3d .av3d{filter:drop-shadow(0 8px 14px rgba(0,0,0,.7)) drop-shadow(0 0 16px rgba(139,92,246,.28))}
+
+/* phones: smaller assistant bust tucked to the edge so it stays clear of the hero stat labels */
+@media (max-width:767px){
+  .avatar-btn{right:4px}
+  [dir=rtl] .avatar-btn{right:4px;left:auto}
+  .avatar-btn .av3d,.avatar-btn .fig-gl,.avatar-btn svg.fig-svg{width:36px!important;height:52px!important}
+}

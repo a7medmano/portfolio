@@ -16,8 +16,8 @@ export function initFigure3d(): void {
   const MIN_WIDTH = 0; // phones get the 3D figure too, at a smaller size
   const FPS_CAP = 30;
   const small = window.innerWidth <= 767;
-  const W = small ? 44 : 58;
-  const H = small ? 64 : 84; // css px, same footprint as the drawn figure
+  const W = small ? 36 : 58;
+  const H = small ? 52 : 84; // css px, same footprint as the drawn figure
   const MAX_YAW = 0.26; // 15 degrees: the photo texture holds up to about 25
   const MAX_PITCH = 0.12;
 
