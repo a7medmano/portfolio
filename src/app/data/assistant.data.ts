@@ -28,7 +28,7 @@ export const KB: KbEntry[] = [
       'tools',
       'git',
     ],
-    a: 'Angular, TypeScript, JavaScript (ES6+), RxJS, HTML5, CSS3, RESTful APIs, responsive design, Bootstrap, Tailwind CSS, Git, GitHub, VS Code and npm. On the backend side he works with C#, .NET, Entity Framework Core, LINQ and SQL Server, and is learning ASP.NET Core, MVC and Web API.',
+    a: 'Angular, TypeScript, JavaScript (ES6+), RxJS, HTML5, CSS3, RESTful APIs, responsive design, Bootstrap, Tailwind CSS, Git, GitHub, VS Code, Visual Studio and npm. On the backend side he works with C#, .NET, Entity Framework Core, LINQ and SQL Server, and is learning ASP.NET Core, MVC and Web API.',
   },
   {
     k: ['project', 'work', 'built', 'portfolio', 'demo', 'gameverse', 'weather', 'freshcart'],
@@ -72,7 +72,7 @@ export const KB_AR: [string, string][] = [
   ],
   [
     'مهار|أدوات|تقني|angular|typescript|rxjs|css',
-    'Angular وTypeScript وJavaScript وRxJS وHTML5 وCSS3 وRESTful APIs والتصميم المتجاوب وBootstrap وTailwind CSS وGit وGitHub وVS Code وnpm. وفي الباك إند بيشتغل بـ C# و .NET وEntity Framework Core و LINQ وSQL Server، ولسه بيتعلّم ASP.NET Core و MVC و Web API.',
+    'Angular وTypeScript وJavaScript وRxJS وHTML5 وCSS3 وRESTful APIs والتصميم المتجاوب وBootstrap وTailwind CSS وGit وGitHub وVS Code وVisual Studio وnpm. وفي الباك إند بيشتغل بـ C# و .NET وEntity Framework Core و LINQ وSQL Server، ولسه بيتعلّم ASP.NET Core و MVC و Web API.',
   ],
   [
     'مشروع|مشاريع|اعمال|أعمال|عرض',
