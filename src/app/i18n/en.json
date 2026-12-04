@@ -2,7 +2,7 @@
   "about": {
     "about": "About",
     "about_me": "( ABOUT ME )",
-    "i_m_an_angular": "I'm an Angular frontend developer based in Cairo, working in Angular and .NET. I build scalable, high-performance single-page applications and care about the details that keep a codebase maintainable: clear component boundaries, typed data and reusable UI pieces.",
+    "i_m_an_angular": "I'm an Angular frontend developer based in Cairo. I build scalable, high-performance single-page applications and care about the details that keep a codebase maintainable: clear component boundaries, typed data and reusable UI pieces.",
     "my_work_follows_solid": "My work follows SOLID principles and modern UI/UX practice, with a focus on responsive design, performance and clean code. I'm studying Business Information Systems while building Angular projects of my own to keep the skills sharp.",
     "i_am_also_on": "I am also on the .NET path: I study C# and databases, and I use Entity Framework Core with SQL Server (code-first migrations) and LINQ in console projects such as a student system and a sales database. ASP.NET Core, MVC and Web API are what I am learning now.",
     "ahmed_ali": "Ahmed Ali"
@@ -94,9 +94,9 @@
   },
   "hero": {
     "ahmed_ali": "<span>AHMED</span><span>ALI</span>",
-    "years_experience": "Years Experience",
-    "happy_clients": "Happy Clients",
-    "projects": "Projects",
+    "projects_built": "Projects built",
+    "angular_projects": "Angular projects",
+    "unit_tests": "Unit tests",
     "start_a_project": "Start a Project",
     "download_cv": "Download CV<span class=\"sb-stars\" aria-hidden=\"true\"></span><span class=\"sb-glow\" aria-hidden=\"true\"><i></i><i></i></span>",
     "scroll": "<span class=\"scroll-mask\"><svg viewBox=\"0 0 24 24\"><path d=\"M12 5v14M6 13l6 6 6-6\"/></svg></span> SCROLL",
