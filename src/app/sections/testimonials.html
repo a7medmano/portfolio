@@ -1,10 +1,12 @@
     <div class="wrap">
-      <header class="section-head reveal"><svg class="flower" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0c1 6 3 9 12 12-9 3-11 6-12 12-1-6-3-9-12-12C9 9 11 6 12 0z"/></svg>
-        <h2 splitHead="testimonials.kind_words"></h2>
-        <p class="kicker" tx="testimonials.testimonials"></p>
+      <div class="t-kick reveal"><svg class="flower" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0c1 6 3 9 12 12-9 3-11 6-12 12-1-6-3-9-12-12C9 9 11 6 12 0z"/></svg>
+        <h2 class="t-kick-h" tx="testimonials.testimonials"></h2>
+      </div>
+      <h2 class="t-state reveal" splitHead="testimonials.kind_words_people"></h2>
+      <div class="t-meta reveal">
         <div class="t-cluster">@for (t of cluster; track $index) {<span class="cav">{{ t.initial }}</span>}</div>
         <p class="lede" id="tCount">{{ count() }}</p>
-      </header>
+      </div>
     </div>
     <div class="t-wrap">
       <div class="t-ctrl"><button type="button" id="tPrev" (click)="step(-1)" [attr.aria-label]="'testimonials.previous_testimonials' | translate">←</button><button type="button" id="tPause" #pauseBtn (click)="togglePause(pauseBtn)" [attr.aria-label]="'testimonials.pause_testimonial_motion' | translate">❚❚</button><button type="button" id="tNext" (click)="step(1)" [attr.aria-label]="'testimonials.next_testimonials' | translate">→</button></div>

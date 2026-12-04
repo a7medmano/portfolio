@@ -152,6 +152,7 @@
     "languages_arabic_native_english": "اللغات: العربية (لغة أم)، الإنجليزية (احترافي)"
   },
   "testimonials": {
+    "kind_words_people": "كلام من <span class=\"hl\">ناس اشتغلت معاهم</span>",
     "kind_words": "كلمات طيبة",
     "testimonials": "( التوصيات )",
     "previous_testimonials": "التوصيات السابقة",

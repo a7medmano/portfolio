@@ -152,6 +152,7 @@
     "languages_arabic_native_english": "Languages: Arabic (native), English (professional)"
   },
   "testimonials": {
+    "kind_words_people": "Kind words from <span class=\"hl\">people I worked with</span>",
     "kind_words": "Kind words",
     "testimonials": "( TESTIMONIALS )",
     "previous_testimonials": "Previous testimonials",
